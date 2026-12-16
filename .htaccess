@@ -1,0 +1,7 @@
+Options -Indexes
+<Files ".env">
+  Require all denied
+</Files>
+<FilesMatch "^(\.env|\.env\..*|composer\.(json|lock))$">
+  Require all denied
+</FilesMatch>
