@@ -6,9 +6,13 @@ require_post();
 $input = request_json();
 $token = is_string($input['verification_token'] ?? null) ? trim($input['verification_token']) : '';
 $password = is_string($input['password'] ?? null) ? $input['password'] : '';
+$confirmPassword = is_string($input['confirm_password'] ?? null) ? $input['confirm_password'] : '';
 if ($token === '') error_response(422, 'validation_error', 'Token verifikasi diperlukan.');
 $passwordError = validate_password_input($password, true);
 if ($passwordError !== null) error_response(422, 'validation_error', $passwordError, ['password' => $passwordError]);
+if ($password !== $confirmPassword) {
+    error_response(422, 'validation_error', 'Konfirmasi password tidak cocok.', ['confirm_password' => 'Password tidak sama.']);
+}
 
 $pdo = database_connection();
 $pdo->beginTransaction();

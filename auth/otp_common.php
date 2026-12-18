@@ -12,12 +12,6 @@ function otp_secret(string $name): string
     return $value;
 }
 
-function otp_local_response_enabled(): bool
-{
-    return (getenv('APP_ENV') ?: 'production') === 'local'
-        && filter_var(getenv('APP_LOCAL_OTP_RESPONSE') ?: 'false', FILTER_VALIDATE_BOOLEAN);
-}
-
 function otp_hash(string $nonce, string $otp): string
 {
     return hash_hmac('sha256', $nonce . ':' . $otp, otp_secret('APP_OTP_HMAC_KEY'));

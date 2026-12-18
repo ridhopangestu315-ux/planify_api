@@ -15,6 +15,7 @@ $routes = [
     'POST /api/auth/forgot-password' => '/../auth/forgot_password.php',
     'POST /api/auth/verify-otp' => '/../auth/verify_otp.php',
     'POST /api/auth/reset-password' => '/../auth/reset_password.php',
+    'GET /api/health' => '/health.php',
     'GET /api/me' => '/../auth/me.php',
     'PUT /api/me' => '/../profil/profil.php',
     'GET /api/catatan' => '/../catatan/catatan.php',
